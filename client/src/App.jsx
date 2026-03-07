@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import TaskForm from './components/TaskForm';
 import TaskList from './components/TaskList';
+import ToastContainer from './components/ToastContainer';
 import { getTasks, createTask, updateTask, deleteTask } from './services/api';
 import {
     initNotifications,
@@ -80,6 +81,7 @@ export default function App() {
     return (
         <div className="app">
             <div className="app-bg" />
+            <ToastContainer />
             <div className="container">
                 <Header taskCount={tasks.length} />
 

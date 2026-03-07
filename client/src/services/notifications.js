@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { showToast } from '../components/ToastContainer';
 
 const isNative = Capacitor.isNativePlatform();
 
@@ -14,7 +15,8 @@ export async function initNotifications() {
             const perm = await Notification.requestPermission();
             return perm === 'granted';
         }
-        return false;
+        // In-app toasts always work
+        return true;
     }
 
     // On native (Android), use Capacitor Local Notifications
@@ -41,8 +43,13 @@ export async function sendTaskCreatedNotification(task) {
                 iconColor: '#6366f1'
             }]
         });
-    } else if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification(title, { body, icon: '🔔' });
+    } else {
+        // Show in-app toast (always visible)
+        showToast({ title, body, icon: '✅', color: '#6366f1' });
+        // Also try browser notification
+        if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification(title, { body });
+        }
     }
 }
 
@@ -70,6 +77,8 @@ export async function scheduleReminderNotification(task) {
                 iconColor: '#f59e0b'
             }]
         });
+    } else {
+        showToast({ title, body, icon: '⏰', color: '#f59e0b' });
     }
 }
 
@@ -92,8 +101,11 @@ export async function sendTaskCompletedNotification(task) {
                 iconColor: '#10b981'
             }]
         });
-    } else if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification(title, { body });
+    } else {
+        showToast({ title, body, icon: '🎉', color: '#10b981' });
+        if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification(title, { body });
+        }
     }
 }
 
@@ -116,7 +128,10 @@ export async function sendDemoNotification() {
                 iconColor: '#6366f1'
             }]
         });
-    } else if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification(title, { body });
+    } else {
+        showToast({ title, body, icon: '🔔', color: '#6366f1' });
+        if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification(title, { body });
+        }
     }
 }
